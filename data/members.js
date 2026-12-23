@@ -191,6 +191,15 @@ window.MEMBERS_DATA = {
       "github": "",
       "status": "active",
       "notes": ""
+    },
+    {
+      "id": "BGM-022",
+      "name": "Andika Kangen Band",
+      "role": "BE",
+      "squad": "Dev",
+      "github": "",
+      "status": "active",
+      "notes": ""
     }
   ]
 };
