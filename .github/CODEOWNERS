@@ -1,0 +1,11 @@
+# Selective GitHub CODEOWNERS — Demo Bakmi GM
+# Tanpa fallback (*): masing-masing area punya owner spesifik.
+
+# Area UI (wajib approval @iansquad22)
+/index.html @iansquad22
+/components/ @iansquad22
+
+# Area kritikal / Database (wajib approval Tech Lead @ronald-arie)
+/data/ @ronald-arie
+/data/members.js @ronald-arie
+/.github/CODEOWNERS @ronald-arie
