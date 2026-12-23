@@ -182,6 +182,15 @@ window.MEMBERS_DATA = {
       "github": "",
       "status": "active",
       "notes": ""
+    },
+    {
+      "id": "BGM-021",
+      "name": "Ariel Noah",
+      "role": "QA",
+      "squad": "QA",
+      "github": "",
+      "status": "active",
+      "notes": ""
     }
   ]
 };
