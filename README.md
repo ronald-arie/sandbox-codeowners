@@ -39,4 +39,6 @@ Agar `.github/CODEOWNERS` benar-benar mengunci tombol Merge (dan mencegah self-m
    - Ekspektasi: `@iansquad22` **otomatis** diminta review (`@ronald-arie` tidak diminta).
 2. **PR Kritikal (`data/members.js` atau `.github/CODEOWNERS`)**
    - Ubah atau tambahkan member di `data/members.js` pada branch baru lalu buat PR.
-   - Ekspektasi: `@ronald-arie` **otomatis** diminta review.
+   - Ekspektasi: `@ronald-arie` **otomatis** diminta review dan tombol **Merge pull request** terkunci (*Merging is blocked — Waiting on code owner review from ronald-arie*).
+
+   ![Contoh PR terblokir menunggu review CODEOWNER](./assets/codeowner-review-blocked.png)
