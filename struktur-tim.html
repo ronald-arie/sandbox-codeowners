@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bakmi GM — Struktur Tree Tim</title>
+  <link rel="icon" type="image/png" href="./assets/bakmi-gm-logo.png" />
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --surface-soft: #fcfaf7;
+      --border: #ebe4da;
+      --line: #d6c7b7;
+      --text: #1c1917;
+      --muted: #78716c;
+      --brand: #b91c1c;
+      --brand-dark: #881313;
+      --brand-soft: #fef2f2;
+      --gold: #f59e0b;
+      --gold-soft: #fffbeb;
+      --active-bg: #ecfdf5;
+      --active-text: #047857;
+      --shadow-sm: 0 2px 6px rgba(28, 25, 23, 0.05);
+      --shadow-md: 0 12px 30px rgba(136, 19, 19, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(245, 158, 11, 0.08), transparent 36%),
+        radial-gradient(circle at 90% 10%, rgba(185, 28, 28, 0.07), transparent 34%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header / Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #7f1010 0%, #b91c1c 55%, #d92626 100%);
+      color: #ffffff;
+      padding: 2.25rem 1.25rem 4rem;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 85% 25%, rgba(254, 243, 199, 0.16), transparent 40%),
+        radial-gradient(circle at 15% 80%, rgba(245, 158, 11, 0.14), transparent 45%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+    }
+
+    .logo-badge {
+      width: 78px;
+      height: 64px;
+      padding: 6px 10px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 0.24rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+      backdrop-filter: blur(4px);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.55rem, 3vw, 2.15rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .meta {
+      margin: 0.35rem 0 0;
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.65rem;
+    }
+
+    .hero-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.3rem;
+      border-radius: 12px;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-nav a {
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.42rem 0.85rem;
+      border-radius: 9px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .hero-nav a:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
+    .hero-nav a.active {
+      background: #ffffff;
+      color: var(--brand-dark);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.5rem 0.9rem;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      color: #fef3c7;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-pill strong {
+      color: #ffffff;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1180px;
+      margin: -2.4rem auto 3.5rem;
+      padding: 0 1.25rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.95rem 1.15rem;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .search-input {
+      padding: 0.58rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.88rem;
+      min-width: 240px;
+      background: var(--surface-soft);
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--brand);
+      background: #ffffff;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 0.55rem 0.9rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--brand-soft);
+      border-color: #f5c2c2;
+      color: var(--brand-dark);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Tree Layout */
+    .tree-canvas {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem 1.5rem 2.25rem;
+      box-shadow: var(--shadow-sm);
+      overflow-x: auto;
+    }
+
+    .org-tree {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 780px;
+    }
+
+    .tree-root {
+      background: linear-gradient(135deg, #7f1010 0%, #b91c1c 100%);
+      color: #ffffff;
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 0.9rem 1.6rem;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(185, 28, 28, 0.22);
+      position: relative;
+    }
+
+    .tree-root-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .tree-root-sub {
+      font-size: 0.78rem;
+      color: #fef3c7;
+      margin-top: 0.15rem;
+    }
+
+    .v-stem {
+      width: 2px;
+      height: 28px;
+      background: var(--line);
+    }
+
+    .tree-tier {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      gap: 1.25rem;
+      width: 100%;
+      padding-top: 24px;
+    }
+
+    /* Horizontal connector bar across branches */
+    .tree-tier::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 10%;
+      right: 10%;
+      height: 2px;
+      background: var(--line);
+    }
+
+    .tree-tier.single::before {
+      display: none;
+    }
+
+    .tree-tier.single {
+      padding-top: 0;
+    }
+
+    .branch {
+      position: relative;
+      flex: 1 1 0;
+      max-width: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .tree-tier:not(.single) .branch::before {
+      content: "";
+      position: absolute;
+      top: -24px;
+      left: 50%;
+      width: 2px;
+      height: 24px;
+      background: var(--line);
+      transform: translateX(-50%);
+    }
+
+    .branch-card {
+      width: 100%;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .branch-header {
+      width: 100%;
+      border: none;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 0.8rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .branch-header:hover {
+      background: #fdfbf8;
+    }
+
+    .branch-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .branch-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .dot-head { background: #b91c1c; }
+    .dot-pm { background: #d97706; }
+    .dot-bpa { background: #0284c7; }
+    .dot-tl { background: #7c3aed; }
+    .dot-dev { background: #059669; }
+    .dot-qa { background: #db2777; }
+
+    .branch-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .branch-count {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      background: #f3ede4;
+      color: var(--text);
+    }
+
+    .branch-list {
+      list-style: none;
+      margin: 0;
+      padding: 0.65rem 0.75rem 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .branch-card.collapsed .branch-list {
+      display: none;
+    }
+
+    .member-node {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.6rem 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .member-node.match {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      box-shadow: 0 0 0 2px rgba(185, 28, 28, 0.12);
+    }
+
+    .member-node.dimmed {
+      opacity: 0.35;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      font-weight: 800;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid #f5d0d0;
+    }
+
+    .node-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .node-name {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .node-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.12rem;
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+
+    .role-tag {
+      background: #f5f0e8;
+      color: #44403c;
+      padding: 0.08rem 0.42rem;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .gh-link {
+      color: var(--brand);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .gh-link:hover {
+      text-decoration: underline;
+    }
+
+    .state {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 3rem;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 1.25rem;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .footer-logo {
+      width: 38px;
+      height: 32px;
+      object-fit: contain;
+    }
+
+    .footer-title {
+      font-weight: 700;
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    .footer-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .footer-info {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer-sep {
+      color: #d6ccc0;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: #f3ede4;
+      padding: 0.12rem 0.38rem;
+      border-radius: 5px;
+      font-size: 0.85em;
+    }
+
+    @media (max-width: 768px) {
+      .hero-actions {
+        align-items: flex-start;
+      }
+      .search-input {
+        min-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app-header"></div>
+
+  <div class="container">
+    <section class="toolbar" aria-label="Kontrol struktur tree">
+      <div class="toolbar-left">
+        <input
+          type="search"
+          id="treeSearch"
+          class="search-input"
+          placeholder="Sorot nama, role, atau ID di tree..."
+          aria-label="Sorot member di struktur tree"
+        />
+        <button type="button" class="btn" id="expandAllBtn">Buka Semua</button>
+        <button type="button" class="btn" id="collapseAllBtn">Tutup Semua</button>
+      </div>
+      <div class="legend" id="treeStats">Memuat struktur tim...</div>
+    </section>
+
+    <main class="tree-canvas" id="treeContainer">
+      <div class="state">Memuat struktur tree dari <code>./data/members.js</code>...</div>
+    </main>
+  </div>
+
+  <div id="app-footer"></div>
+
+  <script src="./components/header.js"></script>
+  <script src="./components/footer.js"></script>
+  <script src="./data/members.js"></script>
+  <script>
+    const treeContainer = document.getElementById('treeContainer');
+    const treeSearch = document.getElementById('treeSearch');
+    const treeStats = document.getElementById('treeStats');
+    const expandAllBtn = document.getElementById('expandAllBtn');
+    const collapseAllBtn = document.getElementById('collapseAllBtn');
+    const projectTitle = document.getElementById('projectTitle');
+    const projectMeta = document.getElementById('projectMeta');
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getInitials(name) {
+      const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+      if (!parts.length) return '?';
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function renderBranchCard(title, dotClass, members) {
+      const items = members.map(m => {
+        const ghRaw = String(m.github || '').trim();
+        const ghHandle = ghRaw.replace(/^@/, '');
+        const ghHtml = ghHandle
+          ? `<a class="gh-link" href="https://github.com/${encodeURIComponent(ghHandle)}" target="_blank" rel="noopener noreferrer">@${escapeHtml(ghHandle)}</a>`
+          : '';
+        const searchBlob = `${m.name || ''} ${m.role || ''} ${m.id || ''} ${m.squad || ''} ${ghRaw}`.toLowerCase();
+
+        return `
+          <li class="member-node" data-search="${escapeHtml(searchBlob)}">
+            <div class="avatar">${escapeHtml(getInitials(m.name))}</div>
+            <div class="node-info">
+              <div class="node-name" title="${escapeHtml(m.name)}">${escapeHtml(m.name || '-')}</div>
+              <div class="node-meta">
+                <span class="role-tag">${escapeHtml(m.role || '-')}</span>
+                <span>${escapeHtml(m.id || '-')}</span>
+                ${ghHtml}
+              </div>
+            </div>
+          </li>
+        `;
+      }).join('');
+
+      return `
+        <div class="branch">
+          <div class="branch-card">
+            <button type="button" class="branch-header" aria-expanded="true">
+              <span class="branch-title-wrap">
+                <span class="branch-dot ${dotClass}"></span>
+                <span class="branch-title">${escapeHtml(title)}</span>
+              </span>
+              <span class="branch-count">${members.length} orang</span>
+            </button>
+            <ul class="branch-list">${items || '<li class="state">Kosong</li>'}</ul>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTree(data) {
+      const members = data.members || [];
+      const bySquad = squad => members.filter(m => String(m.squad || '').toLowerCase() === squad);
+
+      const head = bySquad('head');
+      const pm = bySquad('pm');
+      const bpa = bySquad('bpa');
+      const tl = bySquad('tl');
+      const dev = bySquad('dev');
+      const qa = bySquad('qa');
+
+      if (projectTitle) {
+        projectTitle.textContent = `${data.project || 'Bakmi GM'} — Struktur Tree Tim`;
+      }
+      if (projectMeta) {
+        projectMeta.textContent = `Versi ${data.version || '-'} • Total ${members.length} member dalam 6 squad`;
+      }
+      treeStats.textContent = `${members.length} Member • 3 Tingkat Hirarki • Klik judul squad untuk buka/tutup`;
+
+      treeContainer.innerHTML = `
+        <div class="org-tree">
+          <div class="tree-root">
+            <div class="tree-root-title">${escapeHtml(data.project || 'Bakmi GM')} — Tech Team</div>
+            <div class="tree-root-sub">Struktur Organisasi &amp; Pembagian Squad</div>
+          </div>
+
+          <div class="v-stem"></div>
+
+          <!-- Level 1: Leadership -->
+          <div class="tree-tier single">
+            ${renderBranchCard('Leadership (Head)', 'dot-head', head)}
+          </div>
+
+          <div class="v-stem"></div>
+
+          <!-- Level 2: PM, BPA, TL -->
+          <div class="tree-tier">
+            ${renderBranchCard('Project Management (PM)', 'dot-pm', pm)}
+            ${renderBranchCard('Business Process Analyst (BPA)', 'dot-bpa', bpa)}
+            ${renderBranchCard('Tech Lead (TL)', 'dot-tl', tl)}
+          </div>
+
+          <div class="v-stem"></div>
+
+          <!-- Level 3: Dev & QA -->
+          <div class="tree-tier">
+            ${renderBranchCard('Development Squad (Dev)', 'dot-dev', dev)}
+            ${renderBranchCard('Quality Assurance (QA)', 'dot-qa', qa)}
+          </div>
+        </div>
+      `;
+    }
+
+    function applyHighlight() {
+      const q = treeSearch.value.trim().toLowerCase();
+      const nodes = treeContainer.querySelectorAll('.member-node');
+
+      nodes.forEach(node => {
+        if (!q) {
+          node.classList.remove('match', 'dimmed');
+          return;
+        }
+        const hay = node.dataset.search || '';
+        if (hay.includes(q)) {
+          node.classList.add('match');
+          node.classList.remove('dimmed');
+          const card = node.closest('.branch-card');
+          if (card) card.classList.remove('collapsed');
+        } else {
+          node.classList.remove('match');
+          node.classList.add('dimmed');
+        }
+      });
+    }
+
+    treeContainer.addEventListener('click', event => {
+      const header = event.target.closest('.branch-header');
+      if (!header) return;
+      const card = header.closest('.branch-card');
+      if (!card) return;
+      const isCollapsed = card.classList.toggle('collapsed');
+      header.setAttribute('aria-expanded', String(!isCollapsed));
+    });
+
+    expandAllBtn.addEventListener('click', () => {
+      treeContainer.querySelectorAll('.branch-card').forEach(card => {
+        card.classList.remove('collapsed');
+        const btn = card.querySelector('.branch-header');
+        if (btn) btn.setAttribute('aria-expanded', 'true');
+      });
+    });
+
+    collapseAllBtn.addEventListener('click', () => {
+      treeContainer.querySelectorAll('.branch-card').forEach(card => {
+        card.classList.add('collapsed');
+        const btn = card.querySelector('.branch-header');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    treeSearch.addEventListener('input', applyHighlight);
+
+    try {
+      if (!window.MEMBERS_DATA || !Array.isArray(window.MEMBERS_DATA.members)) {
+        throw new Error('window.MEMBERS_DATA tidak ditemukan.');
+      }
+      renderTree(window.MEMBERS_DATA);
+    } catch (err) {
+      treeContainer.innerHTML = `<div class="state">Gagal memuat data: ${escapeHtml(err.message)}</div>`;
+    }
+  </script>
+</body>
+</html>
